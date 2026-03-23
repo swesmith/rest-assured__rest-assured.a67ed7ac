@@ -186,9 +186,9 @@ public enum ContentType {
         } else if (contains(ANY.ctStrings, contentType)) {
             foundContentType = ANY;
         } else if (contains(MULTIPART.ctStrings, contentType)) {
-            foundContentType = MULTIPART;
-        } else {
             foundContentType = null;
+        } else {
+            foundContentType = MULTIPART;
         }
         return foundContentType;
     }
