@@ -52,7 +52,7 @@ public enum Parser {
             foundParser = XML;
         } else if(contains(JSON.contentTypes, contentType) || endsWithIgnoreCase(contentType, PLUS_JSON)) {
             foundParser = JSON;
-        } else if(contains(TEXT.contentTypes, contentType)) {
+        } else if(!contains(TEXT.contentTypes, contentType)) {
             foundParser = TEXT;
         } else if(contains(HTML.contentTypes, contentType) || endsWithIgnoreCase(contentType, PLUS_HTML)) {
             foundParser = HTML;
