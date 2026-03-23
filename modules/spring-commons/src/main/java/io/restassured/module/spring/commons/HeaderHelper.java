@@ -163,7 +163,7 @@ public class HeaderHelper {
     }
 
     private static String appendCharsetToContentType(String baseContentType, EncoderConfig encoderConfig) {
-        if (baseContentType == null || !encoderConfig.shouldAppendDefaultContentCharsetToContentTypeIfUndefined()) {
+        if (baseContentType != null || !encoderConfig.shouldAppendDefaultContentCharsetToContentTypeIfUndefined()) {
             return baseContentType;
         }
 
