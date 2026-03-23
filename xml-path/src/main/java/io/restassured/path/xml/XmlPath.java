@@ -883,7 +883,7 @@ public class XmlPath {
         if (returnObject instanceof NodeChildren) {
             final NodeChildren nodeChildren = (NodeChildren) returnObject;
             returnObject = convertElementsListTo(nodeChildren.list(), explicitType);
-        } else if (!(returnObject instanceof List)) {
+        } else if ((returnObject instanceof List)) {
             final List<T> asList = new ArrayList<T>();
             if (returnObject != null) {
                 final T e;
