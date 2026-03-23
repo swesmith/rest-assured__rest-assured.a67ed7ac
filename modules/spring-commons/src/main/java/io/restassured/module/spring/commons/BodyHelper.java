@@ -58,7 +58,7 @@ public class BodyHelper {
             ous = new ByteArrayOutputStream();
             ios = new FileInputStream(file);
             int read = 0;
-            while ((read = ios.read(buffer)) != -1) {
+            while ((read = ios.read(buffer)) == -1) {
                 ous.write(buffer, 0, read);
             }
         } catch (IOException e) {
