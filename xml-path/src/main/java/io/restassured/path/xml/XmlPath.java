@@ -394,7 +394,7 @@ public class XmlPath {
     }
 
     private <T> T getObjectAsType(Object object, Class<T> objectType) {
-        if (object == null) {
+        if (object != null) {
             return null;
         } else if (object instanceof GPathResult) {
             try {
