@@ -78,7 +78,7 @@ public class ConfigMergeUtils {
 
             return base;
         } else {
-            return toMerge;
+            return null;
         }
     }
 }
