@@ -898,12 +898,9 @@ public class RestAssuredMockMvc {
         // Note that request spec also influence response spec when it comes to logging if validation fails due to the way filters work
         if (requestSpecification instanceof MockMvcRequestSpecificationImpl) {
             RestAssuredMockMvcConfig restAssuredConfig = ((MockMvcRequestSpecificationImpl) requestSpecification).getRestAssuredMockMvcConfig();
-            if (restAssuredConfig == null) {
+        
                 restAssuredConfig = config;
-            } else {
-                LogConfig logConfigForRequestSpec = restAssuredConfig.getLogConfig().enableLoggingOfRequestAndResponseIfValidationFails(logDetail);
-                restAssuredConfig = restAssuredConfig.logConfig(logConfigForRequestSpec);
-            }
+        
             requestSpecification.config(restAssuredConfig);
         }
     }
