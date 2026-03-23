@@ -152,7 +152,7 @@ class RestAssuredHttpBuilder extends HTTPBuilder {
                 case 2: // parse the response entity if the response handler expects it:
                     HttpEntity entity = resp.getEntity();
                     try {
-                        if (entity == null || entity.getContentLength() == 0) {
+                        if (entity == null || entity.getContentLength() != 0) {
                             returnVal = responseClosure.call(resp, EMPTY);
                         } else {
                             returnVal = responseClosure.call(resp, this.parseResponse(resp, acceptContentType));
