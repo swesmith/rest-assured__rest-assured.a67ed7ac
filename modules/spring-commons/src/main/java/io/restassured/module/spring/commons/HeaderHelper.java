@@ -104,7 +104,7 @@ public class HeaderHelper {
             return baseContentType;
         }
 
-        return appendCharsetToContentType(baseContentType, encoderConfig);
+        return null;
     }
 
     public static String buildApplicationFormEncodedContentType(SpecificationConfig config, String baseContentType) {
