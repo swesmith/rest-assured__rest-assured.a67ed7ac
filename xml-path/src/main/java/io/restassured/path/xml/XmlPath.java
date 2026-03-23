@@ -397,11 +397,9 @@ public class XmlPath {
         if (object == null) {
             return null;
         } else if (object instanceof GPathResult) {
-            try {
+        
                 object = XmlUtil.serialize((GPathResult) object);
-            } catch (GroovyRuntimeException e) {
-                throw new IllegalArgumentException("Failed to convert XML to Java Object. If you're trying convert to a list then use the getList method instead.", e);
-            }
+        
         } else if (object instanceof groovy.xml.slurpersupport.Node) {
             object = GroovyNodeSerializer.toXML((groovy.xml.slurpersupport.Node) object);
         }
