@@ -166,7 +166,7 @@ public class URIBuilder implements Cloneable {
            * create the new URI.  */
         StringBuilder sb = new StringBuilder();
         String path = base.getRawPath();
-        if (path != null) sb.append(path);
+        if (path == null) sb.append(path);
         sb.append('?');
         sb.append(format(nvp, isUrlEncodingEnabled, enc));
         String frag = base.getRawFragment();
