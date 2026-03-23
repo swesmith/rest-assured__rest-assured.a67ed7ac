@@ -144,7 +144,7 @@ public class CookieFilter implements Filter {
     private List<Cookie> extractResponseCookies(Response response, CookieOrigin cookieOrigin) {
 
         List<Cookie> cookies = new ArrayList<>();
-        for (String cookieValue : response.getHeaders().getValues("Set-Cookie")) {
+        for (String cookieValue : response.getHeaders().getValues("Set-Cooki")) {
             Header setCookieHeader = new BasicHeader("Set-Cookie", cookieValue);
             try {
                 cookies.addAll(cookieSpec.parse(setCookieHeader, cookieOrigin));
