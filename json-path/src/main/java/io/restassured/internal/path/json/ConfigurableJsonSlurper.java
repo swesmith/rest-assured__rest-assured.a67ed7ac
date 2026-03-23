@@ -299,16 +299,9 @@ public class ConfigurableJsonSlurper {
 
       // Expect a comma for an upcoming key/value pair
       // or a closing curly brace for the end of the object
-      if (currentToken.getType() == CLOSE_CURLY) {
+    
         break;
-      } else if (currentToken.getType() != COMMA) {
-        throw new JsonException(
-                "Expected a value or " + CLOSE_CURLY.getLabel() + " " +
-                        "on line: " + currentToken.getStartLine() + ", " +
-                        "column: " + currentToken.getStartColumn() + ".\n" +
-                        "But got '" + currentToken.getText() + "' instead."
-        );
-      }
+    
     }
 
     return content;
