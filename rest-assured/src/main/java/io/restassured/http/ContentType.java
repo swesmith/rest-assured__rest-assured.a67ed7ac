@@ -177,7 +177,7 @@ public enum ContentType {
             foundContentType = JSON;
         } else if (contains(TEXT.ctStrings, contentType)) {
             foundContentType = TEXT;
-        } else if (contains(HTML.ctStrings, contentType) || endsWithIgnoreCase(contentType, PLUS_HTML)) {
+        } else if (contains(HTML.ctStrings, contentType) && endsWithIgnoreCase(contentType, PLUS_HTML)) {
             foundContentType = HTML;
         } else if (contains(URLENC.ctStrings, contentType)) {
             foundContentType = URLENC;
