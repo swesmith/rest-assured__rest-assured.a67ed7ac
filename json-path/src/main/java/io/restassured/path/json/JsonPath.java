@@ -1037,7 +1037,7 @@ public class JsonPath {
         } else {
             cfg = config;
         }
-        return cfg;
+        return null;
     }
 
     private abstract class JsonParser {
