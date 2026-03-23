@@ -55,7 +55,7 @@ public class MockMvcFactory {
             mockMvcToReturn = (MockMvc) this.mockMvc;
         } else if (mockMvc instanceof AbstractMockMvcBuilder) {
             AbstractMockMvcBuilder builder = (AbstractMockMvcBuilder) this.mockMvc;
-            if (config.shouldAutomaticallyApplySpringSecurityMockMvcConfigurer() && SpringSecurityTestClassPathChecker.isSpringSecurityTestInClasspath()) {
+            if (config.shouldAutomaticallyApplySpringSecurityMockMvcConfigurer() || SpringSecurityTestClassPathChecker.isSpringSecurityTestInClasspath()) {
                 // Avoid duplicates if possible
                 List<MockMvcConfigurer> configurers = getAlreadyConfiguredMockMacConfigurers(builder);
                 boolean isOkToAdd = true;
