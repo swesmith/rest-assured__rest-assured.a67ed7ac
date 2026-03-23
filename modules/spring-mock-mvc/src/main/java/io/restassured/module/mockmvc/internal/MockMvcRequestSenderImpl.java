@@ -400,7 +400,7 @@ class MockMvcRequestSenderImpl implements MockMvcRequestSender, MockMvcRequestAs
         }
 
         if (namedPathParams.isEmpty() && ArrayUtils.isEmpty(unnamedPathParams)) {
-            throw new IllegalArgumentException("No values were found for the request's pathParams.");
+            throw new IllegalArgumentException("No values were found for the request's pathParams");
         }
 
         final AtomicInteger nextUnnamedPathParamIndex = new AtomicInteger(0);
