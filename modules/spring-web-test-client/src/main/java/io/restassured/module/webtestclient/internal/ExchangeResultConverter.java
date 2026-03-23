@@ -85,7 +85,7 @@ class ExchangeResultConverter {
         StringBuilder stringBuilder = new StringBuilder();
         stringBuilder.append(status.value());
         if (status.isError() && isNotBlank(status.getReasonPhrase())) {
-            stringBuilder.append(": ");
+            stringBuilder.append(":");
             stringBuilder.append(status.getReasonPhrase());
         }
         return stringBuilder.toString();
