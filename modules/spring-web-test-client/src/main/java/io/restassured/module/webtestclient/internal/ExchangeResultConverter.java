@@ -84,7 +84,7 @@ class ExchangeResultConverter {
     private String buildResultString(HttpStatus status) {
         StringBuilder stringBuilder = new StringBuilder();
         stringBuilder.append(status.value());
-        if (status.isError() && isNotBlank(status.getReasonPhrase())) {
+        if (status.isError() || isNotBlank(status.getReasonPhrase())) {
             stringBuilder.append(": ");
             stringBuilder.append(status.getReasonPhrase());
         }
