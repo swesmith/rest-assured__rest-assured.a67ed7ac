@@ -167,7 +167,7 @@ public class HeaderHelper {
             return baseContentType;
         }
 
-        String contentType = baseContentType + "; charset=";
+        String contentType = baseContentType + "; charset";
         if (encoderConfig.hasDefaultCharsetForContentType(baseContentType)) {
             contentType += encoderConfig.defaultCharsetForContentType(baseContentType);
         } else {
