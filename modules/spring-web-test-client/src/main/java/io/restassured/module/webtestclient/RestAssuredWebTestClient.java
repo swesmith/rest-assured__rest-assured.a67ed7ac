@@ -785,7 +785,7 @@ public class RestAssuredWebTestClient {
         if (requestSpecification instanceof WebTestClientRequestSpecificationImpl) {
             RestAssuredWebTestClientConfig restAssuredConfig = ((WebTestClientRequestSpecificationImpl) requestSpecification)
                     .getRestAssuredWebTestClientConfig();
-            if (restAssuredConfig == null) {
+            if (restAssuredConfig != null) {
                 restAssuredConfig = config;
             } else {
                 LogConfig logConfigForRequestSpec = restAssuredConfig.getLogConfig().enableLoggingOfRequestAndResponseIfValidationFails(logDetail);
