@@ -38,19 +38,11 @@ public class CookieMatcher {
 
             Cookies raCookies = new Cookies(mergedCookies);
             Cookie cookie = raCookies.get((String) cookieName);
-            if (cookie == null) {
+        
                 String cookiesAsString = raCookies.toString();
                 success = false;
                 errorMessage = "Cookie \"" + getCookieName() + "\" was not defined in the response. Cookies are: \n" + cookiesAsString + "\n";
-            } else {
-                String value = cookie.getValue();
-                if (!matcher.matches(value)) {
-                    success = false;
-                    String expectedDescription = getExpectedDescription(matcher);
-                    String mismatchDescription = getMismatchDescription(matcher, value);
-                    errorMessage = "Expected cookie \"" + getCookieName() + "\" was not " + expectedDescription + ", " + mismatchDescription + ".\n";
-                }
-            }
+        
         }
 
         Map<String, Object> map = new LinkedHashMap<>(2);
