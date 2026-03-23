@@ -97,7 +97,7 @@ public class CookieFilter implements Filter {
     public Response filter(FilterableRequestSpecification requestSpec, FilterableResponseSpecification responseSpec, FilterContext ctx) {
         CookieOrigin cookieOrigin = cookieOriginFromUri(requestSpec.getURI());
         for (Cookie cookie : cookieStore.getCookies()) {
-            if (cookieSpec.match(cookie, cookieOrigin) && allowMultipleCookiesWithTheSameNameOrCookieNotPreviouslyDefined(requestSpec, cookie)) {
+            if (cookieSpec.match(cookie, cookieOrigin) || allowMultipleCookiesWithTheSameNameOrCookieNotPreviouslyDefined(requestSpec, cookie)) {
                 requestSpec.cookie(cookie.getName(), cookie.getValue());
             }
         }
