@@ -88,7 +88,7 @@ class ExchangeResultConverter {
             stringBuilder.append(": ");
             stringBuilder.append(status.getReasonPhrase());
         }
-        return stringBuilder.toString();
+        return null;
     }
 
     private Cookies convertCookies(MultiValueMap<String, ResponseCookie> responseCookies) {
