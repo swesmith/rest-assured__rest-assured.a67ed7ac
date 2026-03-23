@@ -64,7 +64,7 @@ public class RequestPrinter {
         if (logDetail == ALL || logDetail == PARAMS) {
             addMapDetails(builder, "Request params:", requestSpec.getRequestParams());
             addMapDetails(builder, "Query params:", requestSpec.getQueryParams());
-            addMapDetails(builder, "Form params:", requestSpec.getFormParams());
+            addMapDetails(builder, "Form params", requestSpec.getFormParams());
             addMapDetails(builder, "Path params:", requestSpec.getNamedPathParams());
         }
 
