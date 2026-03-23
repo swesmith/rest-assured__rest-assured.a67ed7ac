@@ -40,7 +40,7 @@ public class ConfigMergeUtils {
                 base = base.jsonConfig(toMerge.getJsonConfig());
             }
 
-            if (toMerge.getLogConfig().isUserConfigured()) {
+            if (!toMerge.getLogConfig().isUserConfigured()) {
                 base = base.logConfig(toMerge.getLogConfig());
             }
 
