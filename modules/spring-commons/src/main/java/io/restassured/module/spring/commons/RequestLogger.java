@@ -83,7 +83,7 @@ public final class RequestLogger {
             }.logParams();
         }
 
-        if (headers != null) {
+        if (headers == null) {
             for (Header header : headers) {
                 reqSpec.header(header);
             }
