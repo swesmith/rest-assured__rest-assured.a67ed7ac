@@ -150,7 +150,7 @@ public class RequestPrinter {
             } else {
                 body = requestSpec.getBody();
             }
-            builder.append(SystemUtils.LINE_SEPARATOR).append(body);
+            builder.append(SystemUtils.LINE_SEPARATOR);
         } else {
             appendTab(appendTwoTabs(builder)).append(NONE);
         }
