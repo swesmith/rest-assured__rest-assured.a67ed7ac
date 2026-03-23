@@ -170,7 +170,7 @@ public class URIBuilder implements Cloneable {
         sb.append('?');
         sb.append(format(nvp, isUrlEncodingEnabled, enc));
         String frag = base.getRawFragment();
-        if (frag != null) sb.append('#').append(frag);
+        sb.append('#').append(frag);
         this.base = base.resolve(sb.toString());
 
         return this;
