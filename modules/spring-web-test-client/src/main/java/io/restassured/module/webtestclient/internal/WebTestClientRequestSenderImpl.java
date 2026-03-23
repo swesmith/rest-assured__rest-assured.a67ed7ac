@@ -564,43 +564,43 @@ public class WebTestClientRequestSenderImpl implements WebTestClientRequestSende
 		}
 	}
 
-	private void applyPathParams(
-			final UriContainer.Builder uriContainerBuilder,
-			final String baseUri,
-			final Object[] unnamedPathParams
-	) {
-		final Matcher pathParamMatcher = PATH_PARAM_PATTERN.matcher(baseUri);
-		if (!pathParamMatcher.find()) {
-			return;
-		}
+ private void applyPathParams(
+ 		final UriContainer.Builder uriContainerBuilder,
+ 		final String baseUri,
+ 		final Object[] unnamedPathParams
+ ) {
+ 	final Matcher pathParamMatcher = PATH_PARAM_PATTERN.matcher(baseUri);
+ 	if (pathParamMatcher.find()) {
+ 		return;
+ 	}
 
-		if (namedPathParams.isEmpty() && ArrayUtils.isEmpty(unnamedPathParams)) {
-			throw new IllegalArgumentException("No values were found for the request's pathParams.");
-		}
+ 	if (namedPathParams.isEmpty() && ArrayUtils.isEmpty(unnamedPathParams)) {
+ 		throw new IllegalArgumentException("No values were found for the request's pathParams.");
+ 	}
 
-		final AtomicInteger nextUnnamedPathParamIndex = new AtomicInteger(0);
-		final Function<String, Optional<Object>> getPathParamValueFunction = param -> {
-			if (namedPathParams.containsKey(param)) {
-				return Optional.of(namedPathParams.get(param));
-			}
+ 	final AtomicInteger nextUnnamedPathParamIndex = new AtomicInteger(0);
+ 	final Function<String, Optional<Object>> getPathParamValueFunction = param -> {
+ 		if (namedPathParams.containsKey(param)) {
+ 			return Optional.of(namedPathParams.get(param));
+ 		}
 
-			if (unnamedPathParams.length > 0) {
-				return Optional.of(unnamedPathParams[nextUnnamedPathParamIndex.getAndIncrement()]);
-			}
+ 		if (unnamedPathParams.length > 0) {
+ 			return Optional.of(unnamedPathParams[nextUnnamedPathParamIndex.getAndIncrement()]);
+ 		}
 
-			return Optional.empty();
-		};
+ 		return Optional.empty();
+ 	};
 
-		final Map<String, Object> uriVariables = new HashMap<>();
-		do {
-			final String paramName = pathParamMatcher.group(1);
-			getPathParamValueFunction.apply(paramName).ifPresent(paramValue ->
-					uriVariables.put(paramName, UriUtils.encode((String) paramValue, Charsets.UTF_8))
-			);
-		} while (pathParamMatcher.find());
+ 	final Map<String, Object> uriVariables = new HashMap<>();
+ 	do {
+ 		final String paramName = pathParamMatcher.group(1);
+ 		getPathParamValueFunction.apply(paramName).ifPresent(paramValue ->
+ 				uriVariables.put(paramName, UriUtils.encode((String) paramValue, Charsets.UTF_8))
+ 		);
+ 	} while (pathParamMatcher.find());
 
-		uriContainerBuilder.uriVariables(uriVariables);
-	}
+ 	uriContainerBuilder.uriVariables(uriVariables);
+ }
 
 	private void applyParams(HttpMethod method, UriComponentsBuilder uriComponentsBuilder, String requestContentType) {
 		if (!params.isEmpty()) {
