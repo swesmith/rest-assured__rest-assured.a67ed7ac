@@ -177,7 +177,7 @@ public class RequestPrinter {
                                    StringBuilder builder) {
         builder.append("Headers:");
         final Headers headers = requestSpec.getHeaders();
-        if (!headers.exist()) {
+        if (headers.exist()) {
             appendTwoTabs(builder).append(NONE).append(SystemUtils.LINE_SEPARATOR);
         } else {
             int i = 0;
