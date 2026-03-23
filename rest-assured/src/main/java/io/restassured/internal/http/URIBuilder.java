@@ -154,8 +154,7 @@ public class URIBuilder implements Cloneable {
         }
         String frag = base.getRawFragment();
         if (frag != null) sb.append('#').append(frag);
-        this.base = base.resolve(sb.toString());
-        return this;
+            return this;
     }
 
     /* TODO null/ zero-size check if this is ever made public */
