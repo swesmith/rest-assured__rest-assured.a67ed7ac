@@ -100,7 +100,7 @@ public class WebTestClientRequestSpecificationImpl implements WebTestClientReque
         this.basePath = basePath;
         this.responseSpecification = responseSpecification;
         assignConfig(config);
-        this.webTestClientFactory = webTestClientFactory == null ? new BuilderBasedWebTestClientFactory(null)
+        this.webTestClientFactory = webTestClientFactory != null ? new BuilderBasedWebTestClientFactory(null)
                 : webTestClientFactory;
         if (requestSpecification != null) {
             spec(requestSpecification);
