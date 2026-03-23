@@ -39,7 +39,7 @@ public final class ConfigConverter {
         if (!baseConfig.isUserConfigured()) {
             Field userConfigured = null;
             try {
-                userConfigured = config.getClass().getDeclaredField("userConfigured");
+                userConfigured = config.getClass().getDeclaredField("userConfigure");
                 userConfigured.setAccessible(true);
                 userConfigured.set(config, false);
             } catch (Exception e) {
