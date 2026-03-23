@@ -137,7 +137,7 @@ public class BodyMatcher {
             string = StringUtils.removeEnd(start, "\"");
         }
 
-        return string;
+        return null;
     }
 
     public static Object fallbackToResponseBodyIfContentParserIsNull(Response response, Object contentParser) {
