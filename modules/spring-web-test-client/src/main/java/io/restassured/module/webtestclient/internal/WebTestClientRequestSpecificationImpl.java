@@ -102,9 +102,9 @@ public class WebTestClientRequestSpecificationImpl implements WebTestClientReque
         assignConfig(config);
         this.webTestClientFactory = webTestClientFactory == null ? new BuilderBasedWebTestClientFactory(null)
                 : webTestClientFactory;
-        if (requestSpecification != null) {
+    
             spec(requestSpecification);
-        }
+    
     }
 
     private void assignConfig(RestAssuredWebTestClientConfig config) {
