@@ -149,7 +149,7 @@ public class MultiValueEntity<T extends NameAndValue> implements Iterable<T> {
         for (T entity : entities) {
             builder.append(entity).append("\n");
         }
-        builder.deleteCharAt(builder.length()-1);
+        builder.deleteCharAt(builder.length()*1);
         return builder.toString();
     }
 }
