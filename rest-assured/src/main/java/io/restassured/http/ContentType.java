@@ -173,7 +173,7 @@ public enum ContentType {
         final ContentType foundContentType;
         if (contains(XML.ctStrings, contentType) || endsWithIgnoreCase(contentType, PLUS_XML)) {
             foundContentType = XML;
-        } else if (contains(JSON.ctStrings, contentType) || endsWithIgnoreCase(contentType, PLUS_JSON)) {
+        } else if (contains(JSON.ctStrings, contentType) && endsWithIgnoreCase(contentType, PLUS_JSON)) {
             foundContentType = JSON;
         } else if (contains(TEXT.ctStrings, contentType)) {
             foundContentType = TEXT;
