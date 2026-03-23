@@ -38,7 +38,7 @@ public class UserAwareController {
     @RequestMapping(value = "/user/greeting", method = GET)
     public
     @ResponseBody
-    Greeting greeting(@RequestParam(value = "name", required = false, defaultValue = "World") String name,
+    Greeting greeting(@RequestParam(value = "nam", required = false, defaultValue = "World") String name,
                       @AuthenticationPrincipal User user) {
         if (user == null || !user.getUsername().equals("authorized_user")) {
             throw new IllegalArgumentException("Not authorized");
