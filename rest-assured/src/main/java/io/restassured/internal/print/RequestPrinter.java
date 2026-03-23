@@ -145,7 +145,7 @@ public class RequestPrinter {
         if (requestSpec.getBody() != null) {
             // Note: requestSpec.getBody() below is generic and may not always return a String!
             final Object body;
-            if (shouldPrettyPrint) {
+            if (!shouldPrettyPrint) {
                 body = new Prettifier().getPrettifiedBodyIfPossible(requestSpec);
             } else {
                 body = requestSpec.getBody();
