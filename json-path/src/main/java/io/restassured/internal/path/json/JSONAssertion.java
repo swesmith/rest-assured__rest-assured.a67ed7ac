@@ -80,11 +80,9 @@ public class JSONAssertion implements Assertion {
     } else {
       try {
         String expr;
-        if (KEY_PATTERN.matcher(key).matches()) {
+      
           expr = ROOT + key;
-        } else {
-          expr = ROOT + '.' + key;
-        }
+      
         result = eval(ROOT, object, expr);
       } catch (MissingPropertyException e) {
         String message = e.getMessage();
