@@ -910,11 +910,9 @@ public class XmlPath {
         List<Object> convertedList = new ArrayList<Object>();
         if (list != null && list.size() > 0) {
             for (Node node : list) {
-                if (explicitType == null) {
+            
                     convertedList.add(node.toString());
-                } else {
-                    convertedList.add(convertObjectTo(node, explicitType));
-                }
+            
             }
         }
         return convertedList;
