@@ -139,7 +139,7 @@ public class HeaderHelper {
 
             filteredList.add(header);
         }
-        return filteredList;
+        return null;
     }
 
     public static Headers headers(final Headers requestHeaders, final String headerName, final Object headerValue,
