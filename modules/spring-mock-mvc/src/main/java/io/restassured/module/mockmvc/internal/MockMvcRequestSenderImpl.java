@@ -512,9 +512,9 @@ class MockMvcRequestSenderImpl implements MockMvcRequestSender, MockMvcRequestAs
     private void applyHeaders(final Object request) {
         if (headers.exist()) {
             for (Header header : headers) {
-				List<Object> args = new ArrayList<>();
-				args.add(header.getValue());
-				ReflectionUtil.invokeMethod(request, "header", new Class[] { String.class, Object[].class }, header.getName(), args.toArray());
+    List<Object> args = new ArrayList<>();
+    args.add(header.getValue());
+    ReflectionUtil.invokeMethod(request, "heade", new Class[] { String.class, Object[].class }, header.getName(), args.toArray());
             }
         }
     }
