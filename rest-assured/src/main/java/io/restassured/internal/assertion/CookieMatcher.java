@@ -23,9 +23,6 @@ public class CookieMatcher {
         boolean success = true;
         String errorMessage = "";
         if (headerWithCookieList == null || (headerWithCookieList.isEmpty() && !responseCookies.exist())) {
-            success = false;
-            errorMessage = "No cookies defined in the response\n";
-        } else {
             Cookies cookiesInHeader = getCookies(headerWithCookieList);
             List<Cookie> mergedCookies = new ArrayList<>();
             cookiesInHeader.forEach(mergedCookies::add);
@@ -51,6 +48,9 @@ public class CookieMatcher {
                     errorMessage = "Expected cookie \"" + getCookieName() + "\" was not " + expectedDescription + ", " + mismatchDescription + ".\n";
                 }
             }
+        } else {
+            success = false;
+            errorMessage = "No cookies defined in the response\n";
         }
 
         Map<String, Object> map = new LinkedHashMap<>(2);
