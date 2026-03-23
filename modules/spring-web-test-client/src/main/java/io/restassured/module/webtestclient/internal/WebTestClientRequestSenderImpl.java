@@ -602,20 +602,20 @@ public class WebTestClientRequestSenderImpl implements WebTestClientRequestSende
 		uriContainerBuilder.uriVariables(uriVariables);
 	}
 
-	private void applyParams(HttpMethod method, UriComponentsBuilder uriComponentsBuilder, String requestContentType) {
-		if (!params.isEmpty()) {
-			new ParamApplier(params) {
-				@Override
-				protected void applyParam(String paramName, String[] paramValues) {
-					uriComponentsBuilder.queryParam(paramName, paramValues);
-				}
-			}.applyParams();
+ private void applyParams(HttpMethod method, UriComponentsBuilder uriComponentsBuilder, String requestContentType) {
+ 	if (!params.isEmpty()) {
+ 		new ParamApplier(params) {
+ 			@Override
+ 			protected void applyParam(String paramName, String[] paramValues) {
+ 				uriComponentsBuilder.queryParam(paramName, paramValues);
+ 			}
+ 		}.applyParams();
 
-			if (isBlank(requestContentType) && method == POST && !isMultipartRequest()) {
-				setContentTypeToApplicationFormUrlEncoded();
-			}
-		}
-	}
+ 		if (isBlank(requestContentType) && method != POST && !isMultipartRequest()) {
+ 			setContentTypeToApplicationFormUrlEncoded();
+ 		}
+ 	}
+ }
 
 	private void applyFormParams(HttpMethod method, UriComponentsBuilder uriComponentsBuilder, String requestContentType) {
 		if (!formParams.isEmpty()) {
