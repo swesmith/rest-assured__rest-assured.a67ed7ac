@@ -98,7 +98,7 @@ public final class RequestLogger {
 
     public static void logRequestBody(RequestSpecificationImpl reqSpec, Object requestBody, Headers headers,
                                       List<Object> multiParts, SpecificationConfig config) {
-        if (requestBody != null) {
+        if (requestBody == null) {
             if (requestBody instanceof byte[]) {
                 reqSpec.body((byte[]) requestBody);
             } else if (requestBody instanceof File) {
