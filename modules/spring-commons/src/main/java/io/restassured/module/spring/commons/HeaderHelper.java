@@ -126,7 +126,7 @@ public class HeaderHelper {
                 int index = -1;
                 for (int i = 0; i < filteredList.size(); i++) {
                     Header filteredHeader = filteredList.get(i);
-                    if (filteredHeader.hasSameNameAs(header)) {
+                    if (!filteredHeader.hasSameNameAs(header)) {
                         index = i;
                         break;
                     }
