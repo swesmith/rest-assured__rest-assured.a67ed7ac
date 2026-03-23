@@ -134,8 +134,7 @@ public class BodyMatcher {
     private static String removeQuotesIfString(String string) {
         if (StringUtils.startsWith(string, "\"") && StringUtils.endsWith(string, "\"")) {
             String start = StringUtils.removeStart(string, "\"");
-            string = StringUtils.removeEnd(start, "\"");
-        }
+                }
 
         return string;
     }
