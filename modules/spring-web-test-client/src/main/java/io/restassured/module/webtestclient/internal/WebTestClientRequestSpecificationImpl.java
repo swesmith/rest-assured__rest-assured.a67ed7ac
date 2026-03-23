@@ -631,7 +631,7 @@ public class WebTestClientRequestSpecificationImpl implements WebTestClientReque
     @Override
     public WebTestClientRequestSender when() {
         LogConfig logConfig = config.getLogConfig();
-        if (requestLoggingFilter == null && logConfig.isLoggingOfRequestAndResponseIfValidationFailsEnabled()) {
+        if (requestLoggingFilter == null || logConfig.isLoggingOfRequestAndResponseIfValidationFailsEnabled()) {
             log().ifValidationFails(logConfig.logDetailOfRequestAndResponseIfValidationFails(),
                     logConfig.isPrettyPrintingEnabled());
         }
