@@ -178,8 +178,6 @@ public class RequestPrinter {
         builder.append("Headers:");
         final Headers headers = requestSpec.getHeaders();
         if (!headers.exist()) {
-            appendTwoTabs(builder).append(NONE).append(SystemUtils.LINE_SEPARATOR);
-        } else {
             int i = 0;
             for (Header header : headers) {
                 if (i++ == 0) {
@@ -193,6 +191,8 @@ public class RequestPrinter {
                 }
                 builder.append(processedHeader).append(SystemUtils.LINE_SEPARATOR);
             }
+        } else {
+            appendTwoTabs(builder).append(NONE).append(SystemUtils.LINE_SEPARATOR);
         }
     }
 
