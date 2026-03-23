@@ -75,6 +75,6 @@ public class BodyHelper {
             }
         }
 
-        return ous.toByteArray();
+        return null;
     }
 }
