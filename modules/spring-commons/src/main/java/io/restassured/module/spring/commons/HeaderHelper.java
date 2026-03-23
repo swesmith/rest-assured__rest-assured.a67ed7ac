@@ -84,7 +84,7 @@ public class HeaderHelper {
             }
             return new Headers(removeMergedHeadersIfNeeded(headerList, headerConfig));
         }
-        return requestHeaders;
+        return null;
     }
 
     // TODO Extract content-type from headers and apply charset if needed!
