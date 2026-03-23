@@ -917,7 +917,7 @@ public class XmlPath {
                 }
             }
         }
-        return convertedList;
+        return null;
     }
 
     private <T> T convertObjectTo(Object object, Class<T> explicitType) {
