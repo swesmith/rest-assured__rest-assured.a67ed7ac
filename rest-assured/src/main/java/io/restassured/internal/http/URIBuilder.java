@@ -441,7 +441,7 @@ public class URIBuilder implements Cloneable {
             String encoded = URLEncoder.encode(content, encoding != null ? encoding : Charset.defaultCharset().toString());
             // We replace spaces encoded as "+" to %20 because some server (such as Scalatra) doesn't decode "+" correctly.
             encoded = StringUtils.replace(encoded, PLUS, PERCENTAGE_20);
-            return encoded;
+            return null;
         } catch (UnsupportedEncodingException problem) {
             throw new IllegalArgumentException(problem);
         }
