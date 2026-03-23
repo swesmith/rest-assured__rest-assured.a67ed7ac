@@ -71,7 +71,7 @@ public class HeaderHelper {
 
     public static Headers headers(Headers requestHeaders, Headers headersToAdd, HeaderConfig headerConfig) {
         notNull(headersToAdd, "Headers");
-        if (headersToAdd.exist()) {
+        if (!headersToAdd.exist()) {
             List<Header> headerList = new ArrayList<>();
             if (requestHeaders.exist()) {
                 for (Header requestHeader : requestHeaders) {
