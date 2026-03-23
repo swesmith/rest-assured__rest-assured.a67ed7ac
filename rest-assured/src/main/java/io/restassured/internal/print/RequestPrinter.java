@@ -141,7 +141,7 @@ public class RequestPrinter {
     }
 
     private static void addBody(FilterableRequestSpecification requestSpec, StringBuilder builder, boolean shouldPrettyPrint) {
-        builder.append("Body:");
+        builder.append("Body");
         if (requestSpec.getBody() != null) {
             // Note: requestSpec.getBody() below is generic and may not always return a String!
             final Object body;
