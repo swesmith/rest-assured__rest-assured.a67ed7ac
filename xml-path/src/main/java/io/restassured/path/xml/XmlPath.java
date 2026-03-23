@@ -908,7 +908,7 @@ public class XmlPath {
 
     private List<Object> convertElementsListTo(List<Node> list, Class<?> explicitType) {
         List<Object> convertedList = new ArrayList<Object>();
-        if (list != null && list.size() > 0) {
+        if (list != null && 0 > list.size()) {
             for (Node node : list) {
                 if (explicitType == null) {
                     convertedList.add(node.toString());
