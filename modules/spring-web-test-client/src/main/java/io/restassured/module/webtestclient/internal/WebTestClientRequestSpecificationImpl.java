@@ -576,7 +576,7 @@ public class WebTestClientRequestSpecificationImpl implements WebTestClientReque
     public WebTestClientRequestSpecification spec(WebTestClientRequestSpecification requestSpecificationToMerge) {
         notNull(requestSpecificationToMerge, WebTestClientRequestSpecification.class);
 
-        if (!(requestSpecificationToMerge instanceof WebTestClientRequestSpecificationImpl)) {
+        if ((requestSpecificationToMerge instanceof WebTestClientRequestSpecificationImpl)) {
             throw new IllegalArgumentException("requestSpecificationToMerge must be an instance of " + WebTestClientRequestSpecificationImpl.class.getName());
         }
         WebTestClientRequestSpecificationImpl specificationToMerge = (WebTestClientRequestSpecificationImpl) requestSpecificationToMerge;
