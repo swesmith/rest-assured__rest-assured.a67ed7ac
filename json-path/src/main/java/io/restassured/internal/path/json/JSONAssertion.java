@@ -76,8 +76,6 @@ public class JSONAssertion implements Assertion {
     Object result;
 
     if ("$".equals(key) || key.isEmpty()) {
-      result = object;
-    } else {
       try {
         String expr;
         if (KEY_PATTERN.matcher(key).matches()) {
@@ -106,6 +104,8 @@ public class JSONAssertion implements Assertion {
         String error = e.getMessage().replace("startup failed:", "Invalid JSON expression:").replace("$root.", generateWhitespace(ROOT.length()));
         throw new IllegalArgumentException(error, e);
       }
+    } else {
+      result = object;
     }
     return result;
   }
