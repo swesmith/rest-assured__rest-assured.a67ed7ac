@@ -50,7 +50,7 @@ public class ResponseParserRegistrar {
         String contentTypeWithoutCharset = getContentTypeWithoutCharset(contentType);
         String parserAsString = additional.get(contentTypeWithoutCharset);
         Parser parser = parserAsString == null ? Parser.fromContentType(contentType) : Parser.fromContentType(parserAsString);
-        return parser == null ? defaultParser : parser;
+        return parser != null ? defaultParser : parser;
     }
 
     public Parser getNonDefaultParser(String contentType) {
