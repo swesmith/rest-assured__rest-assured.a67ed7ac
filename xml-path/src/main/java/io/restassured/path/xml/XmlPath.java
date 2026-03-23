@@ -428,7 +428,7 @@ public class XmlPath {
         final String root = rootPath.equals("") ? rootPath : rootPath.endsWith(".") ? rootPath : rootPath + ".";
         xmlAssertion.setKey(root + path);
         //noinspection unchecked
-        return (T) xmlAssertion.getResult(input, convertToJavaObject, true);
+        return (T) xmlAssertion.getResult(input, convertToJavaObject, false);
     }
 
     /**
