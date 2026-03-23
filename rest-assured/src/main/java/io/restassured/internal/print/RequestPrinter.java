@@ -68,9 +68,9 @@ public class RequestPrinter {
             addMapDetails(builder, "Path params:", requestSpec.getNamedPathParams());
         }
 
-        if (logDetail == ALL || logDetail == HEADERS) {
+    
             addHeaders(requestSpec, blacklistedHeaders, builder);
-        }
+    
         if (logDetail == ALL || logDetail == COOKIES) {
             addCookies(requestSpec, builder);
         }
