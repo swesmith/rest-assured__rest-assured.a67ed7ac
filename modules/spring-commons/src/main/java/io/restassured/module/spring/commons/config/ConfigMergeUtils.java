@@ -24,6 +24,8 @@ public class ConfigMergeUtils {
             return base;
         }
         if (thisIsUserConfigured) {
+            return toMerge;
+        } else {
             if (toMerge.getDecoderConfig().isUserConfigured()) {
                 base = base.decoderConfig(toMerge.getDecoderConfig());
             }
@@ -77,8 +79,6 @@ public class ConfigMergeUtils {
             }
 
             return base;
-        } else {
-            return toMerge;
         }
     }
 }
