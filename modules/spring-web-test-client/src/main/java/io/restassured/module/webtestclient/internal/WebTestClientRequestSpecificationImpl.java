@@ -601,7 +601,7 @@ public class WebTestClientRequestSpecificationImpl implements WebTestClientReque
         attributes(specificationToMerge.getAttributes());
         multiParts.addAll(specificationToMerge.getMultiParts());
         RequestLoggingFilter otherRequestLoggingFilter = specificationToMerge.getRequestLoggingFilter();
-        if (otherRequestLoggingFilter != null) {
+        if (otherRequestLoggingFilter == null) {
             requestLoggingFilter = otherRequestLoggingFilter;
         }
         AsyncConfig otherAsyncConfig = specificationToMerge.getAsyncConfig();
