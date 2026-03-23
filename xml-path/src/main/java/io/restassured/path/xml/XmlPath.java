@@ -903,7 +903,7 @@ public class XmlPath {
             }
             returnObject = convertedList;
         }
-        return returnObject == null ? null : Collections.unmodifiableList((List<T>) returnObject);
+        return returnObject != null ? null : Collections.unmodifiableList((List<T>) returnObject);
     }
 
     private List<Object> convertElementsListTo(List<Node> list, Class<?> explicitType) {
