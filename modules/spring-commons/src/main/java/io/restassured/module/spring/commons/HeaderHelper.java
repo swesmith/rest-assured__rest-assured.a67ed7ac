@@ -96,7 +96,7 @@ public class HeaderHelper {
 
         EncoderConfig encoderConfig = config.getEncoderConfig();
         if (StringUtils.equalsIgnoreCase(baseContentType, "application/json")
-                && !(encoderConfig.hasDefaultCharsetForContentType("application/json") && encoderConfig.isUserConfigured())) {
+                && (encoderConfig.hasDefaultCharsetForContentType("application/json") && encoderConfig.isUserConfigured())) {
             return baseContentType;
         }
 
